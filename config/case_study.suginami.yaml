@@ -1,0 +1,141 @@
+case_study_id: suginami
+title: 杉並区における樹幹被覆率の費用便益分析
+target_area:
+  name_ja: 杉並区
+  name_en: Suginami City
+  country: Japan
+  prefecture: 東京都
+  municipality_type: special_ward
+  notes: 初期ケーススタディ。将来は他自治体設定を追加して比較可能にする。
+spatial_unit:
+  primary: chocho_aza_or_available_small_area
+  alternatives:
+    - 500m_grid
+    - school_district
+    - whole_ward
+  crs_policy: 元データの座標参照系を記録し、面積計算では適切な投影座標系へ変換する。
+period:
+  baseline_year: null
+  analysis_years: []
+  notes: データ入手後に基準年と評価期間を確定する。
+primary_outcomes:
+  - id: heat_mitigation
+    name_ja: 暑熱緩和
+    expected_metric_examples:
+      - land_surface_temperature
+      - air_temperature
+      - heat_exposure_population
+  - id: health_impacts
+    name_ja: 健康影響
+    expected_metric_examples:
+      - heat_related_morbidity
+      - mortality_risk
+      - physical_activity
+  - id: stormwater_runoff
+    name_ja: 雨水流出抑制
+    expected_metric_examples:
+      - avoided_runoff_volume
+      - drainage_load_reduction
+  - id: building_energy
+    name_ja: 空調エネルギー
+    expected_metric_examples:
+      - cooling_energy_reduction
+      - electricity_cost_saving
+  - id: land_value_amenity
+    name_ja: 地価・景観価値
+    expected_metric_examples:
+      - land_price_premium
+      - amenity_value
+cost_benefit_categories:
+  benefits:
+    - id: heat_mitigation
+      name_ja: 暑熱緩和
+      status: initial_hypothesis
+    - id: health_impacts
+      name_ja: 健康影響
+      status: initial_hypothesis
+    - id: stormwater_runoff
+      name_ja: 雨水流出抑制
+      status: initial_hypothesis
+    - id: building_energy
+      name_ja: 空調エネルギー
+      status: initial_hypothesis
+    - id: land_value_amenity
+      name_ja: 地価・景観価値
+      status: initial_hypothesis
+  costs:
+    - id: maintenance
+      name_ja: 維持管理費
+      status: initial_hypothesis
+    - id: planting_and_replacement
+      name_ja: 植栽・更新費
+      status: initial_hypothesis
+data_candidates:
+  - id: canopy_or_green_coverage
+    name_ja: 樹幹被覆または緑被関連データ
+    likely_sources:
+      - 東京都または杉並区の緑被調査
+      - 航空写真または衛星画像由来データ
+    required_metadata:
+      - source_url
+      - acquisition_date
+      - observation_year
+      - spatial_resolution
+      - license
+  - id: administrative_boundary
+    name_ja: 行政界・町丁目界
+    likely_sources:
+      - 国土数値情報
+      - e-Stat境界データ
+      - 自治体公開GIS
+    required_metadata:
+      - source_url
+      - acquisition_date
+      - boundary_year
+      - crs
+      - license
+  - id: population
+    name_ja: 人口・世帯データ
+    likely_sources:
+      - e-Stat
+      - 杉並区統計書
+    required_metadata:
+      - source_url
+      - acquisition_date
+      - reference_year
+      - spatial_unit
+      - license
+  - id: land_price
+    name_ja: 地価データ
+    likely_sources:
+      - 国土交通省地価公示
+      - 東京都地価調査
+    required_metadata:
+      - source_url
+      - acquisition_date
+      - reference_year
+      - license
+  - id: climate_weather
+    name_ja: 気温・降雨データ
+    likely_sources:
+      - 気象庁
+      - 環境省
+      - 東京都環境局
+    required_metadata:
+      - source_url
+      - acquisition_date
+      - observation_period
+      - station_or_grid
+      - license
+evidence_policy:
+  levels:
+    A: メタ分析・系統レビュー
+    B: 因果推論または準実験
+    C: 査読付き観察研究
+    D: 行政・実務レポート
+    E: 仮定または未検証情報
+  relevance_scale:
+    min: 0
+    max: 5
+    description: 杉並区の費用便益分析への関連度。0は関連なし、5は直接利用可能。
+

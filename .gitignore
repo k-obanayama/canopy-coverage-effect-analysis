@@ -1,0 +1,39 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local secrets
+.env
+.env.*
+
+# Data and generated outputs
+data/raw/**
+data/interim/**
+data/processed/**
+data/external/**
+!data/**/
+!data/**/.gitkeep
+!data/**/README.md
+
+outputs/figures/**
+outputs/tables/**
+outputs/reports/**
+!outputs/**/
+!outputs/**/.gitkeep
+!outputs/**/README.md
+
