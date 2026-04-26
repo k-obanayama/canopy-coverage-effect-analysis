@@ -1,0 +1,6 @@
+metric_id,value,unit,source,evidence_level,notes
+population_total,584351.0,persons,杉並区 町丁、年齢（各歳）別人口（令和8年4月1日）,D,住民基本台帳ベース。町丁別世帯数及び人口CSVの合計人数と整合確認済み。
+households_total,341044.0,households,杉並区 町丁、年齢（各歳）別人口（令和8年4月1日）,D,住民基本台帳ベース。
+population_65plus,121732.0,persons,杉並区 町丁、年齢（各歳）別人口（令和8年4月1日）,D,65歳以上の男女各歳列を合算。
+population_65plus_share,0.2083199994523839,share,杉並区 町丁、年齢（各歳）別人口（令和8年4月1日）,D,population_65plus / population_total。
+town_records,139.0,rows,杉並区 町丁別世帯数及び人口（令和8年4月1日）,D,町丁等レコード数。旧フレームワーク記載の45丁目とは一致しないため要確認。

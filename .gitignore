@@ -21,19 +21,21 @@ venv/
 .env
 .env.*
 
-# Data and generated outputs
-data/raw/**
-data/interim/**
-data/processed/**
+# Data
 data/external/**
 !data/**/
 !data/**/.gitkeep
 !data/**/README.md
+!data/raw/*.csv
+!data/interim/*.csv
+!data/processed/*.csv
 
+# Generated outputs
 outputs/figures/**
 outputs/tables/**
 outputs/reports/**
 !outputs/**/
 !outputs/**/.gitkeep
 !outputs/**/README.md
-
+!outputs/tables/*.csv
+!outputs/reports/*.md

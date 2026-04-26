@@ -1,0 +1,11 @@
+parameter_id,value,unit,source,source_url,evidence_level,use,notes
+ward_area_ha,3406.0,ha,杉並区 令和4年度みどりの実態調査,https://www.city.suginami.tokyo.jp/s100/6172.html,D,area denominator,"区全体3,406ha。"
+baseline_tree_cover_rate,18.22,percent,杉並区 令和4年度みどりの実態調査,https://www.city.suginami.tokyo.jp/s100/6172.html,D,tree covered area baseline,行政資料上の樹木被覆地構成比。樹冠被覆率との定義差は要確認。
+baseline_tree_cover_area,620.58,ha,杉並区 令和4年度みどりの実態調査,https://www.city.suginami.tokyo.jp/s100/6172.html,D,tree covered area baseline,樹木被覆地。
+baseline_green_cover_rate,21.99,percent,杉並区 令和4年度みどりの実態調査,https://www.city.suginami.tokyo.jp/s100/6172.html,D,policy target comparison,樹木、草地、農地、屋上緑化を含む緑被率。
+population_total_2026_04_01,584351.0,persons,杉並区 町丁、年齢（各歳）別人口（令和8年4月1日）,https://www.city.suginami.tokyo.jp/s018/24650.html,D,exposure denominator,CC BY 4.0; raw CSV saved under data/raw.
+population_65plus_2026_04_01,121732.0,persons,杉並区 町丁、年齢（各歳）別人口（令和8年4月1日）,https://www.city.suginami.tokyo.jp/s018/24650.html,D,heat vulnerability screen,65歳以上各歳列の合算。
+park_tree_management_budget,406047000.0,yen/year,杉並区 令和8年度予算書,https://www.city.suginami.tokyo.jp/documents/22830/r8yosansho.pdf,D,maintenance cost proxy,公園の維持管理内の公園樹木等管理。
+park_trees_count,23000.0,trees,杉並区 令和8年度区政経営計画書 主要事業の概要,https://www.city.suginami.tokyo.jp/documents/22830/08syuyoujigyounogaiyou.pdf,D,maintenance cost denominator,"区が管理する公園の樹木約23,000本。"
+park_tree_management_yen_per_tree_year,17654.217391304348,yen/tree/year,computed from Suginami FY2026 budget and park tree count,https://www.city.suginami.tokyo.jp/documents/22830/r8yosansho.pdf,D/E,maintenance cost proxy,"公園樹木等管理406,047千円/公園樹木約23,000本。街路樹・民有樹へは直接転用不可。"
+cooling_c_per_tree_cover_pp,0.013,degree_C / percentage_point,CBA_financial_analysis_framework.md,research/assumptions/CBA_financial_analysis_framework.md,E,heat mitigation screen,フレームワーク仮定。杉並区の気象・都市形態で未検証。
