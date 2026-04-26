@@ -34,7 +34,7 @@ def test_case_study_config_requires_core_keys() -> None:
 def test_evidence_table_headers_are_valid() -> None:
     rows = load_evidence_table(ROOT / "research" / "literature" / "evidence-table.csv")
 
-    assert rows == []
+    assert all(set(REQUIRED_EVIDENCE_COLUMNS).issubset(row) for row in rows)
     assert REQUIRED_EVIDENCE_COLUMNS[0] == "id"
     assert REQUIRED_EVIDENCE_COLUMNS[-1] == "notes"
 
@@ -54,4 +54,3 @@ def test_invalid_relevance_is_rejected() -> None:
 
     with pytest.raises(EvidenceTableError, match="between 0 and 5"):
         validate_evidence_row(row)
-
