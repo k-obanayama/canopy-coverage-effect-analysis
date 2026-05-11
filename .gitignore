@@ -34,8 +34,12 @@ data/external/**
 outputs/figures/**
 outputs/tables/**
 outputs/reports/**
+outputs/policy_recommendations/**
 !outputs/**/
 !outputs/**/.gitkeep
 !outputs/**/README.md
 !outputs/tables/*.csv
 !outputs/reports/*.md
+!outputs/policy_recommendations/**/*.md
+!outputs/policy_recommendations/**/*.pptx
+!outputs/policy_recommendations/**/*.pdf

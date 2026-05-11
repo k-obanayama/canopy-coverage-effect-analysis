@@ -1,0 +1,9 @@
+scenario_id,scenario_name_ja,role,decision_stage,first_screening_outputs,first_numeric_angle,evidence_level,notes
+S0,現状維持,baseline,baseline,既存予算、樹冠喪失、大径木減少の追跡,baseline_cost_and_canopy_loss_tracking,D,既存制度を継続する比較基準。
+S1,公共施設・公園・学校改修型,central_candidate,ready_for_design_review_only,雨水設計容量、公共施設電力proxy、日陰KPI,stormwater_break_even_and_public_facility_heat_threshold,D/E,改修時に樹冠、雨庭、浸透施設、透水性舗装を組み込む。
+S2,流域重点グリーンインフラ型,central_candidate,ready_for_design_review_only,雨水設計容量、重点地区候補、非貨幣KPI,stormwater_break_even,D/E,浸水・暑熱リスク地区で樹冠、雨庭、道路排水を一体化する。
+S3,既存成熟樹保全型,central_candidate,ready_for_data_collection_only,成熟樹母集団、現行補助比較、所有者費用調査,mature_tree_conservation_threshold,D/E,保護樹木、貴重木、屋敷林、社寺林、学校林等の維持支援を拡充する。
+S4,民有地高木植樹補助型,secondary_candidate,hold_for_budget_and_monetized_cba,将来樹冠m2あたり社会的雨水便益proxy、生存率感度,private_tree_stormwater_proxy_value,D/E,公共性、維持義務、成果確認を条件に高木植樹・維持を支援する。
+S5,総合型,integrated_candidate,hold_for_monetized_cba,便益レジスター、重複排除ルール、データゲート設計,package_portfolio,D/E,S1からS4を重点地区で組み合わせる。
+S6,土地取得型,stress_or_low_efficiency_case,stress_case_only,用地費・機会費用のストレステスト,opportunity_cost_threshold,E,新規用地取得による緑地整備。既成市街地では費用便益が悪化しやすい。
+S7,全区一律街路樹新設型,stress_or_low_efficiency_case,constraint_screening_only,道路幅員・地下埋設物制約を満たす箇所の確認,feasibility_constrained_tree_planting,E,道路空間に広く街路樹を新設する。道路幅員等の制約が強い。

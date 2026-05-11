@@ -1,0 +1,288 @@
+analysis_id: suginami_tree_canopy_policy_angles_2026_05_02
+title: 杉並区 樹冠グリーンインフラ政策パッケージ別CBAスクリーニング
+source_discussion_dir: research/assumptions/suginami_tree_canopy_policy_discussion
+status: screening_assumptions
+notes:
+  - 数値は政策比較の初期スクリーニング用であり、実施設計単価ではない。
+  - 行政データ、マニュアル例、仮定を区別して使う。
+  - 区会計上の負担と社会的便益を混同しない。
+
+evaluation:
+  base_year: 2026
+  analysis_years:
+    - 30
+    - 50
+  discount_rates:
+    - 0.01
+    - 0.02
+    - 0.03
+    - 0.04
+  primary_discount_rate: 0.04
+  primary_analysis_years: 30
+  reference_analysis_years: 50
+
+policy_packages:
+  - id: S0
+    name_ja: 現状維持
+    role: baseline
+    description: 既存制度を継続する比較基準。
+    first_numeric_angle: baseline_cost_and_canopy_loss_tracking
+  - id: S1
+    name_ja: 公共施設・公園・学校改修型
+    role: central_candidate
+    description: 改修時に樹冠、雨庭、浸透施設、透水性舗装を組み込む。
+    first_numeric_angle: stormwater_break_even_and_public_facility_heat_threshold
+  - id: S2
+    name_ja: 流域重点グリーンインフラ型
+    role: central_candidate
+    description: 浸水・暑熱リスク地区で樹冠、雨庭、道路排水を一体化する。
+    first_numeric_angle: stormwater_break_even
+  - id: S3
+    name_ja: 既存成熟樹保全型
+    role: central_candidate
+    description: 保護樹木、貴重木、屋敷林、社寺林、学校林等の維持支援を拡充する。
+    first_numeric_angle: mature_tree_conservation_threshold
+  - id: S4
+    name_ja: 民有地高木植樹補助型
+    role: secondary_candidate
+    description: 公共性、維持義務、成果確認を条件に高木植樹・維持を支援する。
+    first_numeric_angle: private_tree_stormwater_proxy_value
+  - id: S5
+    name_ja: 総合型
+    role: integrated_candidate
+    description: S1からS4を重点地区で組み合わせる。
+    first_numeric_angle: package_portfolio
+  - id: S6
+    name_ja: 土地取得型
+    role: stress_or_low_efficiency_case
+    description: 新規用地取得による緑地整備。既成市街地では費用便益が悪化しやすい。
+    first_numeric_angle: opportunity_cost_threshold
+  - id: S7
+    name_ja: 全区一律街路樹新設型
+    role: stress_or_low_efficiency_case
+    description: 道路空間に広く街路樹を新設する。道路幅員等の制約が強い。
+    first_numeric_angle: feasibility_constrained_tree_planting
+
+screening_parameters:
+  stormwater_manual_example:
+    source: 国土交通省 グリーンインフラ活用型都市構築支援事業 費用対効果分析手法マニュアル
+    source_url: https://www.mlit.go.jp/toshi/park/content/001476808.pdf
+    evidence_level: D/E
+    example_area_ha: 0.25
+    annual_runoff_reduction_m3: 1303
+    stormwater_unit_cost_yen_m3: 436
+    annual_benefit_yen: 568000
+    notes: 杉並区固有値ではなく、雨水便益の最小モデル用のマニュアル例。
+  suginami_green_survey:
+    source: 杉並区 令和4年度みどりの実態調査
+    source_url: https://www.city.suginami.tokyo.jp/s100/6172.html
+    evidence_level: D
+    ward_area_ha: 3406
+    green_cover_rate_percent: 21.99
+    tree_covered_area_ha: 620.58
+    tree_covered_area_rate_percent: 18.22
+    large_tree_count_current: 666
+    large_tree_count_previous: 742
+    green_survey_interval_years: 5
+    forest_area_ha_current: 128.34
+    forest_area_ha_previous: 147.24
+    roadside_greening_rate_percent: 22.68
+    roadside_greening_potential_m: 500657
+  suginami_protected_tree_subsidy:
+    source: 杉並区 保護樹木等と寄付樹木・市民緑地
+    source_url: https://www.city.suginami.tokyo.jp/s100/1657.html
+    evidence_level: D
+    protected_tree_subsidy_general_yen_tree_year: 8000
+    protected_tree_subsidy_corporate_yen_tree_year: 3000
+    protected_forest_subsidy_general_yen_100m2_year: 8000
+  public_tree_cost_proxy:
+    source: 杉並区 令和8年度予算書等
+    evidence_level: D/E
+    park_tree_management_budget_yen_year: 406047000
+    park_tree_count: 23000
+  public_facility_heat_threshold:
+    source: screening assumption
+    evidence_level: E
+    annual_program_costs_yen:
+      - 10000000
+      - 50000000
+      - 171477000
+    electricity_unit_prices_yen_kwh:
+      - 20
+      - 30
+      - 40
+    cooling_reduction_rates:
+      - 0.01
+      - 0.03
+      - 0.10
+    cooling_fraction_of_total_electricity_assumptions:
+      - 0.10
+      - 0.20
+      - 0.30
+  suginami_rainwater_runoff_guideline:
+    source: 杉並区 雨水流出抑制の手引き・杉並区雨水流出抑制施設技術指針
+    source_url: https://www.city.suginami.tokyo.jp/s098/1571.html
+    supporting_urls:
+      - https://www.city.suginami.tokyo.jp/documents/1571/tebikioki.pdf
+      - https://www.city.suginami.tokyo.jp/s098/1882.html
+      - https://www.city.suginami.tokyo.jp/documents/1882/usuisisin.pdf
+    evidence_level: D
+    reporting_threshold_site_area_m2: 100
+    kanda_target_m3_per_m2: 0.06
+    meguro_target_m3_per_m2: 0.05
+    kanda_target_m3_per_ha: 600
+    meguro_target_m3_per_ha: 500
+    road_target_m3_per_ha: 290
+    kanda_release_limit_m3_s_ha: 0.026
+    meguro_release_limit_m3_s_ha: 0.033
+    notes: 目標対策量と設計浸透量の入力。雨水処理費原単位ではない。
+  tokyo_sewerage_rainwater_finance:
+    source: 東京都下水道局 下水道財政のしくみ（区部公共下水道）・国土交通省 下水道事業の経営原則
+    source_url: https://www.gesui.metro.tokyo.lg.jp/about/finance/zaisei/05
+    supporting_urls:
+      - https://www.gesui.metro.tokyo.lg.jp/data/report/keiei-kankyou/kei-kan2025
+      - https://www.mlit.go.jp/mizukokudo/sewerage/crd_sewerage_tk_000140.html
+    evidence_level: D
+    rainwater_public_expense_principle_confirmed: true
+    local_m3_unit_cost_available: false
+    fee_revenue_excludes_public_expense_mainly_rainwater: true
+    notes: 区部公共下水道では主に雨水処理経費を公費負担経費として料金対象原価から除く。維持管理費や建設費の雨水排除分は都税・一般会計負担とされるが、杉並区CBAに使えるm3原単位は未取得。
+  suginami_rainwater_infiltration_subsidy_units:
+    source: 杉並区 雨水浸透施設工事費の助成・雨水浸透施設の助成金単価と材料表の内訳
+    source_url: https://www.city.suginami.tokyo.jp/s098/1572.html
+    supporting_urls:
+      - https://www.city.suginami.tokyo.jp/documents/1572/usui.pdf
+      - https://www.city.suginami.tokyo.jp/documents/1571/tebikioki.pdf
+    evidence_level: D
+    applies_from: 2024-05-01
+    maximum_subsidy_yen_per_application: 400000
+    subsidy_unit_costs:
+      - unit_id: T-1
+        unit_type: trench
+        unit_basis: m
+        subsidy_yen_per_unit: 20000
+        design_storage_infiltration_m3_per_unit_hr: 0.247
+      - unit_id: T-2
+        unit_type: trench
+        unit_basis: m
+        subsidy_yen_per_unit: 23000
+        design_storage_infiltration_m3_per_unit_hr: 0.284
+      - unit_id: T-3
+        unit_type: trench
+        unit_basis: m
+        subsidy_yen_per_unit: 26000
+        design_storage_infiltration_m3_per_unit_hr: 0.324
+      - unit_id: T-4
+        unit_type: trench
+        unit_basis: m
+        subsidy_yen_per_unit: 29000
+        design_storage_infiltration_m3_per_unit_hr: 0.365
+      - unit_id: T-5
+        unit_type: trench
+        unit_basis: m
+        subsidy_yen_per_unit: 40000
+        design_storage_infiltration_m3_per_unit_hr: 0.499
+      - unit_id: T-6
+        unit_type: trench
+        unit_basis: m
+        subsidy_yen_per_unit: 54000
+        design_storage_infiltration_m3_per_unit_hr: 0.6585
+      - unit_id: P-1
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 26000
+        design_storage_infiltration_m3_per_unit_hr: 0.250
+      - unit_id: P-2
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 35000
+        design_storage_infiltration_m3_per_unit_hr: 0.332
+      - unit_id: P-3
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 55000
+        design_storage_infiltration_m3_per_unit_hr: 0.512
+      - unit_id: P-4
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 66000
+        design_storage_infiltration_m3_per_unit_hr: 0.618
+      - unit_id: P-5
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 93000
+        design_storage_infiltration_m3_per_unit_hr: 0.863
+      - unit_id: P-6
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 107000
+        design_storage_infiltration_m3_per_unit_hr: 0.998
+      - unit_id: P-7
+        unit_type: infiltration_basin
+        unit_basis: unit
+        subsidy_yen_per_unit: 184000
+        design_storage_infiltration_m3_per_unit_hr: 1.710
+    notes: 助成単価であり、工事費全額または社会的雨水便益ではない。
+  suginami_public_facility_energy_2024:
+    source: 杉並区 令和6年度実績 区の事務事業における温室効果ガス排出量削減等の状況について
+    source_url: https://www.city.suginami.tokyo.jp/documents/6235/r6houkokusyo.pdf
+    parent_page_url: https://www.city.suginami.tokyo.jp/s103/6235.html
+    evidence_level: D
+    reporting_year: 2024
+    total_facility_electricity_kwh_year: 42280305
+    main_office_electricity_kwh_year: 2623319
+    total_solar_self_generation_kwh_year: 328091
+    total_renewable_procurement_kwh_year: 13378434
+    notes: 区立施設全体の電力使用量。冷房用途別電力量ではない。
+  suginami_school_facility_pipeline_2024_2026:
+    source: 杉並区公立学校等施設整備計画 令和6年度から令和8年度
+    source_url: https://www.city.suginami.tokyo.jp/s112/7175.html
+    supporting_urls:
+      - https://www.city.suginami.tokyo.jp/documents/7175/shisetuseibikeikaku_20250730.pdf
+    evidence_level: D
+    plan_period: 2024-2026
+    elementary_school_count: 40
+    junior_high_school_count: 23
+    special_support_school_count: 1
+    active_rebuild_or_outdoor_environment_projects:
+      - 杉並第二小学校
+      - 中瀬中学校
+      - 神明中学校
+      - 富士見丘中学校
+      - 高井戸中学校
+    notes: 学校改築・屋外教育環境整備を樹冠・雨水対策の組込候補として扱う。外構面積や不透水面面積は別途必要。
+  suginami_tree_open_data_catalog:
+    source: 東京都オープンデータカタログ 杉並区樹木関連データセット
+    source_url: https://catalog.data.metro.tokyo.lg.jp/
+    evidence_level: D
+    retrieved_date: 2026-05-02
+    datasets:
+      - dataset_id: t131156d0000000016
+        title: 街路樹
+        catalog_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d0000000016
+        resource_url: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=50&mids=10
+        maintainer: 都市整備部杉並土木事務所
+        license: CC BY 4.0
+        catalog_last_updated_utc: 2025-12-12 08:42
+        update_frequency: 随時
+        acquisition_status: catalog_metadata_available_download_failed
+      - dataset_id: t131156d0000000104
+        title: 公園樹木
+        catalog_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d0000000104
+        resource_url: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=1500&mids=107
+        maintainer: 都市整備部みどり公園課
+        license: CC BY 4.0
+        catalog_last_updated_utc: 2025-12-12 08:42
+        update_frequency: 公開時のみ
+        acquisition_status: catalog_metadata_available_download_failed
+      - dataset_id: t131156d2024000003
+        title: 保護指定樹木
+        catalog_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d2024000003
+        resource_url: https://www.opendata.metro.tokyo.lg.jp/suginami/131156_suginamiku_hogoshiteijumoku.csv
+        raw_path: data/raw/suginami_protected_trees_2026-05-02.csv
+        maintainer: 政策経営部情報管理課デジタル戦略担当
+        license: CC BY 4.0
+        catalog_last_updated_utc: 2025-12-12 08:43
+        update_frequency: 随時
+        acquisition_status: downloaded_limited_species_csv
+    notes: 街路樹・公園樹木はカタログ上のCSVリソースを確認したが、直接取得はWagmap側404またはCloudFront 403で失敗。保護指定樹木CSVは取得できたが位置情報が空欄で、樹種リスト相当として扱う。
